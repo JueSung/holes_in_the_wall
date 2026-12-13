@@ -42,6 +42,16 @@ offset_bottom = 550.0
 theme_override_font_sizes/font_size = 30
 placeholder_text = "seed (optional)"
 
+[node name="Intermediate" type="CheckButton" parent="HUD" unique_id=1270891473]
+offset_left = 1169.0
+offset_top = 499.0
+offset_right = 1407.0
+offset_bottom = 549.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Intermediate"
+
 [node name="GameHUD" type="CanvasLayer" parent="." unique_id=343404904]
 
 [node name="Timer" type="Label" parent="GameHUD" unique_id=1640851879]

@@ -6,6 +6,8 @@ var timer := 0.
 var seed_generator = null
 var curr_seed := 0 # temporary, integer seed, if input is string, do string.hash()
 
+var intermediate_mode:= false # as if timer is 100 seconds in
+
 var devices := []
 var colors := {}
 
@@ -74,6 +76,10 @@ func start():
 		seed_generator.randomize()
 		curr_seed = seed_generator.seed
 	timer = 0.
+	intermediate_mode = false
+	if $HUD/Intermediate.button_pressed:
+		intermediate_mode = true
+		timer = 100.
 	set_physics_process(true)
 	alive_players = players.duplicate()
 	winner = null
@@ -98,7 +104,7 @@ func start():
 
 func _physics_process(delta: float) -> void:
 	timer += delta
-	$GameHUD/Timer.text = str(int(timer))
+	$GameHUD/Timer.text = str(int(timer if not intermediate_mode else timer - 100))
 
 	spawn_timer -= delta
 	if spawn_timer > 0:
@@ -157,7 +163,7 @@ func _physics_process(delta: float) -> void:
 
 func end_game():
 	if num_players == 1:
-		$HUD/Label.text = "You Died!\nTime: %.3f" % timer + " seconds"
+		$HUD/Label.text = "You Died!\nTime: %.3f" % (timer if not intermediate_mode else timer-100) + " seconds"
 	else:
 		$HUD/Label.text = "Player " + winner.get_color() + " won!\nTime: %.3f" % timer + " seconds"
 	$HUD.visible = true
@@ -191,7 +197,7 @@ func back_to_main():
 
 func player_body_entered(body: Node, player) -> void:
 	if body is CustomObject && body.dangerous:
-		if timer == 0.:
+		if timer == 0. and not intermediate_mode or (timer == 100. and intermediate_mode):
 			# just put player back
 			set_player_position(players.find(player))
 			# $Player.position = Vector2(960, 650)
