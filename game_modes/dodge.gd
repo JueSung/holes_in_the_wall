@@ -81,6 +81,7 @@ func start():
 	# remove objects in the way first
 	for i in range(len(objects)):
 		if is_instance_valid(objects[i]):
+			objects[i].get_node("CollisionShape2D").disabled = true
 			objects[i].queue_free()
 	objects = []
 
