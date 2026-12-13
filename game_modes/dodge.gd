@@ -3,6 +3,8 @@ class_name Dodge
 
 var timer := 0.
 
+var seed_generator = null
+var curr_seed := 0 # temporary, integer seed, if input is string, do string.hash()
 
 var devices := []
 var colors := {}
@@ -34,6 +36,7 @@ func _ready() -> void:
 	$HUD.visible = true
 	$GameHUD.visible = false
 	set_physics_process(false)
+	seed_generator = RandomNumberGenerator.new()
 
 	if num_players * 50 > 150:
 		$Map/Platform.platform_shape = Vector2(num_players * 50, 150)
@@ -64,17 +67,23 @@ func _ready() -> void:
 func start():
 	$HUD.visible = false
 	$GameHUD.visible = true
+	if $HUD/set_seed.text != "":
+		seed($HUD/set_seed.text.hash())
+		curr_seed = $HUD/set_seed.text.hash()
+	else:
+		seed_generator.randomize()
+		curr_seed = seed_generator.seed
 	timer = 0.
 	set_physics_process(true)
 	alive_players = players.duplicate()
 	winner = null
 
 	for i in range(len(players)):
-		set_player_position(i)
 		players[i].modulate = Color(1,1,1,1)
 		players[i].reset()
 		players[i].set_physics_process(true)
 		players[i].set_process(true)
+		set_player_position(i)
 	# $Player.global_position = Vector2(960, 650)
 	# $Player.reset()
 	# $Player.set_physics_process(true)
