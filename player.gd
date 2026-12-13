@@ -347,7 +347,27 @@ func _physics_process(delta: float) -> void:
 		prev_nonzero_dir = dir
 	prev_velocity = velocity
 	prev_dir = dir
+
+	
+	var before = global_position
+	var velocity_before = velocity
+
 	move_and_slide()
+
+	var displacement = global_position - before
+
+	if displacement.length() > 30:
+		print("Unexpected movement!")
+		print("Before: ", before)
+		print("After: ", global_position)
+		print("Displacement: ", displacement)
+		print("Velocity before: ", velocity_before)
+		print("Real velocity: ", get_real_velocity())
+
+		for i in range(get_slide_collision_count()):
+			var collision = get_slide_collision(i)
+			print("Collided with: ", collision.get_collider())
+			print("Normal: ", collision.get_normal())
 
 
 

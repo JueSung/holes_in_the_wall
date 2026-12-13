@@ -332,4 +332,3 @@ func back():
 
 # func remove_object(obj):
 # 	objects.erase(obj)
-

@@ -78,6 +78,12 @@ func start():
 	alive_players = players.duplicate()
 	winner = null
 
+	# remove objects in the way first
+	for i in range(len(objects)):
+		if is_instance_valid(objects[i]):
+			objects[i].queue_free()
+	objects = []
+
 	for i in range(len(players)):
 		players[i].modulate = Color(1,1,1,1)
 		players[i].reset()
@@ -87,10 +93,7 @@ func start():
 	# $Player.global_position = Vector2(960, 650)
 	# $Player.reset()
 	# $Player.set_physics_process(true)
-	for i in range(len(objects)):
-		if is_instance_valid(objects[i]):
-			objects[i].queue_free()
-	objects = []
+	
 
 func _physics_process(delta: float) -> void:
 	timer += delta
