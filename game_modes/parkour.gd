@@ -3,6 +3,8 @@ class_name Parkour
 
 # parkour maps must have a node called StartPlatform, the Parkour_end_area node, and checkpoints named with scheme "Checkpoint#"
 
+signal reset_to_checkpoint(checkpoint)
+signal checkpoint_reached(checkpoint)
 
 # handler of parkour maps
 var map = null
@@ -81,8 +83,10 @@ func place_player():
 		$Player.reset()
 		if current_checkpoint == null:
 			$Player.global_position = map.get_node("StartPlatform").global_position - Vector2(0, 120)
+			timer = 0.0
 		else:
 			$Player.global_position = current_checkpoint.global_position - Vector2(0, 110)
+		reset_to_checkpoint.emit(current_checkpoint) # for if map has a script and moving objects to reset them
 
 # for dying and resetting to last checkpoint or whatever
 # signal by Player
@@ -99,6 +103,7 @@ func checkpoint_entered(body, checkpoint):
 		if !current_checkpoint || checkpoints[checkpoint] > checkpoints[current_checkpoint]:
 			current_checkpoint = checkpoint
 			checkpoint.get_node("ColorRect").color = Color8(66, 230, 252, 180)
+			checkpoint_reached.emit(current_checkpoint)
 
 func end_entered(body):
 	if body is Player:

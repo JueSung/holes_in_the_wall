@@ -22,43 +22,51 @@ text = "Parkour"
 horizontal_alignment = 1
 
 [node name="1" type="Button" parent="HUD" unique_id=879302536]
-offset_left = 739.0
-offset_top = 503.0
-offset_right = 764.0
-offset_bottom = 553.0
+offset_left = 612.0
+offset_top = 483.0
+offset_right = 637.0
+offset_bottom = 533.0
 theme_override_font_sizes/font_size = 30
 text = "1"
 
 [node name="2" type="Button" parent="HUD" unique_id=1443182007]
-offset_left = 891.0
-offset_top = 493.0
-offset_right = 964.0
-offset_bottom = 543.0
+offset_left = 749.0
+offset_top = 489.0
+offset_right = 822.0
+offset_bottom = 539.0
 theme_override_font_sizes/font_size = 30
 text = "easy
 "
 
 [node name="back_to_main" type="Button" parent="HUD" unique_id=1246056108]
-offset_left = 536.0
-offset_top = 391.0
-offset_right = 658.0
-offset_bottom = 468.0
+offset_left = 488.0
+offset_top = 313.0
+offset_right = 610.0
+offset_bottom = 390.0
 theme_override_font_sizes/font_size = 50
 text = "back"
 
 [node name="intermediate" type="Button" parent="HUD" unique_id=328371658]
-offset_left = 1049.0
-offset_top = 488.0
-offset_right = 1246.0
-offset_bottom = 538.0
+offset_left = 931.0
+offset_top = 486.0
+offset_right = 1128.0
+offset_bottom = 536.0
 theme_override_font_sizes/font_size = 30
 text = "intermediate"
 
+[node name="advanced" type="Button" parent="HUD" unique_id=166080570]
+offset_left = 1203.0
+offset_top = 492.0
+offset_right = 1350.0
+offset_bottom = 542.0
+theme_override_font_sizes/font_size = 30
+text = "advanced"
+
 [node name="spin" type="CheckButton" parent="HUD" unique_id=1151588326]
-offset_left = 382.0
-offset_top = 199.0
-offset_right = 463.0
-offset_bottom = 230.0
+offset_left = 903.0
+offset_top = 330.0
+offset_right = 1012.0
+offset_bottom = 380.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -90,5 +98,6 @@ text = "0.0"
 [connection signal="pressed" from="HUD/2" to="." method="level_selected" binds= ["long_beginner"]]
 [connection signal="pressed" from="HUD/back_to_main" to="." method="back_to_main"]
 [connection signal="pressed" from="HUD/intermediate" to="." method="level_selected" binds= ["long_intermediate"]]
+[connection signal="pressed" from="HUD/advanced" to="." method="level_selected" binds= ["long_advanced"]]
 [connection signal="toggled" from="HUD/spin" to="." method="_on_spin_toggled"]
 [connection signal="pressed" from="GameHUD/exit" to="." method="exit_level"]
