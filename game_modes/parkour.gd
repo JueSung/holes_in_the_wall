@@ -9,7 +9,7 @@ signal checkpoint_reached(checkpoint)
 # handler of parkour maps
 var map = null
 
-const INPUT_COOLDOWN := .3
+const INPUT_COOLDOWN := .2
 var input_cooldown := 0.0
 
 var checkpoints := {} # key is node, value is number so ordering or whatever
@@ -19,6 +19,7 @@ var cameraPath = null
 
 var timer := 0.0
 var timer_lock := true
+var num_deaths := 0
 
 var spin := false # whether camera should spin
 
@@ -68,7 +69,7 @@ func level_selected(name_: String) -> void:
 		if child.name == "CameraPath":
 			cameraPath = map.get_node("CameraPath") # may be null
 	
-	if spin:
+	if spin  and name_ != "p_1":
 		cameraPath.get_node("PathFollow2D/Camera2D").ignore_rotation = false
 	else:
 		cameraPath.get_node("PathFollow2D/Camera2D").ignore_rotation = true
@@ -76,6 +77,8 @@ func level_selected(name_: String) -> void:
 	timer = 0.0
 	timer_lock = false
 	$GameHUD/Timer.text = "%.3f" % timer
+	num_deaths = 0
+	$GameHUD/death_counter.text = "deaths: " + str(num_deaths)
 
 # places player at starting position, for getting reset/starting
 func place_player():
@@ -92,6 +95,8 @@ func place_player():
 # signal by Player
 func body_entered(body):
 	if body is CustomObject && body.dangerous:
+		num_deaths += 1
+		$GameHUD/death_counter.text = "deaths: " + str(num_deaths)
 		$Player.set_process(false)
 		input_cooldown = INPUT_COOLDOWN
 		$Player.reset()
@@ -112,7 +117,7 @@ func end_entered(body):
 		$Player.set_process(false)
 		$Player.reset()
 		$HUD.visible = true
-		$HUD/Title.text = "Hooray you did it! Time was:\n%.3f" % timer + " seconds!"
+		$HUD/Title.text = "Hooray you did it! Time was:\n%.3f" % timer + " seconds!\nDeaths: " + str(num_deaths)
 		$GameHUD.visible = false
 
 

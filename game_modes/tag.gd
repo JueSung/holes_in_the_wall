@@ -158,6 +158,8 @@ func area_entered(tagged_area, sender_area):
 		return
 	var tagged = tagged_area.get_parent()
 	if tagged is Player:
+		if tagged not in alive_players:
+			return # shouldn't run cuz hitbox turns off, but just in case
 		who_it = tagged.player_num
 		it_pointer.reparent(players[who_it-1])
 		it_pointer.position = Vector2(-7.5, -70)

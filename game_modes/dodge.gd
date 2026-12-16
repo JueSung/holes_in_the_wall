@@ -130,14 +130,17 @@ func _physics_process(delta: float) -> void:
 		else: # right
 			coll_inst.global_position = Vector2(1920 + 600, num-3120-2280-600)
 		
-		var avg_pos = Vector2.ZERO #average position of all players
-		for j in range(len(alive_players)):
-			avg_pos += players[j].global_position
-		if len(alive_players) > 0:
-			avg_pos /= len(alive_players)
+		# target one of the alive players
+		var target_pos = alive_players[int(randf() * len(alive_players))].global_position
+
+		# var avg_pos = Vector2.ZERO #average position of all players
+		# for j in range(len(alive_players)):
+		# 	avg_pos += players[j].global_position
+		# if len(alive_players) > 0:
+		# 	avg_pos /= len(alive_players)
 		# velocity # target at player current position
 		
-		coll_inst.linear_velocity = (randf() * 300 + 150) * (avg_pos - coll_inst.global_position + Vector2(randf() * 20-10, randf() * 20-10)).normalized()
+		coll_inst.linear_velocity = (randf() * 300 + 150) * (target_pos - coll_inst.global_position + Vector2(randf() * 20-10, randf() * 20-10)).normalized()
 		# coll_inst.linear_velocity = (randf() * 300 + 150) * ($Player.global_position - coll_inst.global_position + Vector2(randf() * 20-10, randf() * 20-10)).normalized()
 		coll_inst.angular_velocity = randf() * PI/2. - PI/4.
 		
@@ -165,7 +168,7 @@ func end_game():
 	if num_players == 1:
 		$HUD/Label.text = "You Died!\nTime: %.3f" % (timer if not intermediate_mode else timer-100) + " seconds"
 	else:
-		$HUD/Label.text = "Player " + winner.get_color() + " won!\nTime: %.3f" % timer + " seconds"
+		$HUD/Label.text = "Player " + winner.get_color() + " won!\nTime: %.3f" % (timer if not intermediate_mode else timer-100) + " seconds"
 	$HUD.visible = true
 	set_physics_process(false)
 	for i in range(len(players)):

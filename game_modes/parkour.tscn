@@ -63,10 +63,10 @@ theme_override_font_sizes/font_size = 30
 text = "advanced"
 
 [node name="spin" type="CheckButton" parent="HUD" unique_id=1151588326]
-offset_left = 903.0
-offset_top = 330.0
-offset_right = 1012.0
-offset_bottom = 380.0
+offset_left = 396.0
+offset_top = 471.0
+offset_right = 505.0
+offset_bottom = 521.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -93,6 +93,15 @@ offset_bottom = 23.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "0.0"
+
+[node name="death_counter" type="Label" parent="GameHUD" unique_id=2019336154]
+offset_left = -1.0
+offset_top = 63.0
+offset_right = 109.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "deaths: 0"
 
 [connection signal="pressed" from="HUD/1" to="." method="level_selected" binds= ["p_1"]]
 [connection signal="pressed" from="HUD/2" to="." method="level_selected" binds= ["long_beginner"]]

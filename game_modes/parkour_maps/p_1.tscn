@@ -5,8 +5,26 @@
 [ext_resource type="PackedScene" uid="uid://d18wscmvycgt6" path="res://game_modes/parkour_maps/parkour_end_area.tscn" id="2_2dpr2"]
 [ext_resource type="PackedScene" uid="uid://odb7rfkrvt08" path="res://player.tscn" id="3_1ttxu"]
 
+[sub_resource type="Curve2D" id="Curve2D_r80oo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 760, 540)
+}
+point_count = 1
+
 [node name="p1" type="Node2D" unique_id=1351599166]
 script = ExtResource("1_r80oo")
+
+[node name="CameraPath" type="Path2D" parent="." unique_id=1051083953]
+curve = SubResource("Curve2D_r80oo")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="CameraPath" unique_id=803733077]
+position = Vector2(960, 540)
+
+[node name="Camera2D" type="Camera2D" parent="CameraPath/PathFollow2D" unique_id=1422040557]
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 
 [node name="StartPlatform" parent="." unique_id=1261709125 instance=ExtResource("1_h5leo")]
 position = Vector2(257, 323)
